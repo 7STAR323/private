@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Promise ❤️</title>
+  <style>
+    :root{
+      --red:#ef4444;
+      --red-soft:#f87171;
+      --white:#ffffff;
+      --ink:#1f2937;
+      --shadow:0 10px 30px rgba(0,0,0,0.18);
+      --radius:22px;
+    }
+
+    /* Red (top) → shaded middle → White (bottom) */
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      background:
+        linear-gradient(to bottom,
+          var(--red) 0%,
+          #fca5a5 45%,
+          var(--white) 100%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+    }
+
+    .msg{
+      margin:16px 12px 8px;
+      padding:14px 18px;
+      background: rgba(239,68,68,0.92);
+      color:#fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      font-size: clamp(1rem, 2.8vw, 1.25rem);
+      text-align:center;
+      max-width: 920px;
+    }
+
+    .frame{
+      width:min(920px, 92vw);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:18px;
+      padding:8px 0 24px;
+    }
+
+    .photo{
+      width:100%;
+      max-width:780px;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,0.6);
+      display:block;
+    }
+
+    .cta{
+      padding:14px 20px;
+      border:none;
+      border-radius: var(--radius);
+      font-size: clamp(1rem, 2.8vw, 1.15rem);
+      color:#fff;
+      cursor:pointer;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, filter .2s ease;
+      background: linear-gradient(to bottom, var(--red), var(--red-soft));
+    }
+    .cta:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+    .cta:active{ transform: translateY(0); filter: brightness(0.97); }
+  </style>
+</head>
+<body>
+  <!-- Top center message -->
+  <div class="msg">
+    shorry fir se nhi karunga galtiya sachi na promise trust karo mere pe plez 🥺
+  </div>
+
+  <div class="frame">
+    <!-- IMAGE 1 (top). Replace src with your direct .jpg/.png or a local file like images/hug1.jpg -->
+    <img class="photo"
+         src="images/wi.jpg"
+         alt="Anime couple hug (top)"
+         onerror="this.onerror=null; this.src=fallbackSVG;" />
+
+    <!-- Button between image 1 & 2 -->
+    <button class="cta" onclick="location.href='page4.html'">
+      Happy Janmashtami mera bacha 🥺❤️
+    </button>
+
+    <!-- IMAGE 2 (bottom). Replace src with your direct .jpg/.png or a local file like images/hug2.jpg -->
+    <img class="photo"
+         src="images/fe.jpg"
+         alt="Anime couple hug (bottom)"
+         onerror="this.onerror=null; this.src=fallbackSVG;" />
+  </div>
+
+  <script>
+    /* Fallback cute hearts SVG if an image fails to load */
+    const fallbackSVG =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+          <defs>
+            <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#ef4444"/>
+              <stop offset="100%" stop-color="#f87171"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="#fff"/>
+          <g transform="translate(120,40)">
+            <path fill="url(#g)" d="M200 300c-90-70-160-120-160-190 0-40 28-70 70-70 34 0 58 20 70 44 12-24 36-44 70-44 42 0 70 30 70 70 0 70-70 120-160 190z"/>
+          </g>
+          <g transform="translate(330,80) scale(0.8)">
+            <path fill="#f43f5e" opacity="0.85" d="M200 300c-90-70-160-120-160-190 0-40 28-70 70-70 34 0 58 20 70 44 12-24 36-44 70-44 42 0 70 30 70 70 0 70-70 120-160 190z"/>
+          </g>
+          <text x="50%" y="92%" text-anchor="middle" font-size="22" fill="#ef4444" font-family="Arial, sans-serif">Image not found — sending love ❤️</text>
+        </svg>
+      `);
+  </script>
+</body>
+</html>

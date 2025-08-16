@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorry Mera Bacha ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom, #ec4899, #ffffff);
+      font-family: 'Arial', sans-serif;
+    }
+
+    .container { text-align: center; }
+
+    .question {
+      font-size: 1.5rem;
+      color: #111827;
+      margin-bottom: 2rem;
+    }
+
+    .buttons { display: flex; justify-content: center; gap: 2rem; }
+
+    button {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    button:hover { transform: scale(1.05); }
+
+    .forgive { background-color: #ec4899; color: white; }
+    .not-forgive { background-color: white; color: #ec4899; border: 2px solid #ec4899; }
+
+    @keyframes shake {
+      0%,100% { transform: translate(0,0); }
+      25% { transform: translate(-5px,0); }
+      50% { transform: translate(5px,0); }
+      75% { transform: translate(-5px,0); }
+    }
+    .shake { animation: shake 0.4s; }
+
+    .popup {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(236,72,153,0.9);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 1rem;
+      font-size: 1.2rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      animation: magicFade 4s ease forwards;
+      z-index: 999;
+    }
+    @keyframes magicFade {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.8); }
+      10% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+      90% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -20px) scale(0.8); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="question">sorry mera bacha ❤️ maine tumhe bohot hurt kiya, maf kardo shorry 🥺</div>
+    <div class="buttons">
+      <button class="forgive" onclick="location.href='page2.html'">ok darling i will forgive you 🥺❤️</button>
+      <button class="not-forgive">i will not forgive you 😤</button>
+    </div>
+  </div>
+
+  <script>
+    const notForgiveBtn = document.querySelector('.not-forgive');
+    let clickCount = 0;
+    function showPopup(msg){
+      const popup=document.createElement('div');
+      popup.className='popup'; popup.textContent=msg;
+      document.body.appendChild(popup);
+      setTimeout(()=>popup.remove(),4000);
+    }
+    notForgiveBtn.addEventListener('click',()=>{
+      clickCount++;
+      document.body.classList.add('shake');
+      setTimeout(()=>document.body.classList.remove('shake'),400);
+      if(clickCount===1){
+        notForgiveBtn.style.position='fixed';
+        notForgiveBtn.style.right='20px'; notForgiveBtn.style.top='20px';
+        showPopup("shorry na madam ji itna bhi gussa mat hona🥺");
+      } else if(clickCount===2){
+        notForgiveBtn.style.bottom='20px'; notForgiveBtn.style.right='20px'; notForgiveBtn.style.top='';
+        showPopup("aree mera bacha maf kardo na🥺");
+      } else {
+        notForgiveBtn.style.top=Math.random()*(window.innerHeight-60)+'px';
+        notForgiveBtn.style.left=Math.random()*(window.innerWidth-100)+'px';
+        notForgiveBtn.style.right=''; notForgiveBtn.style.bottom='';
+        showPopup("aree meri Radha itna zyada gussa mat hona apne bache per sorry na🥺");
+      }
+    });
+  </script>
+</body>
+</html>
